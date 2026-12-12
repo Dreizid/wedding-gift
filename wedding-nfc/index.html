@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#6ec6ff" />
+  <title>Just Married!</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="Wedding pixel animation">
+    <!-- 16-bit Multi-tone Pixel Clouds -->
+    <div class="cloud cloud-1" aria-hidden="true"></div>
+    <div class="cloud cloud-2" aria-hidden="true"></div>
+    <div class="cloud cloud-3" aria-hidden="true"></div>
+
+    <!-- Layered 16-bit Distant Hills & Pixel Trees -->
+    <svg class="backdrop-hills" viewBox="0 0 320 120" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+      <!-- Distant misty mountains/hills -->
+      <path d="M0,120 L0,76 L24,62 L58,68 L94,48 L134,64 L172,54 L218,70 L256,50 L294,64 L320,56 L320,120 Z" fill="#8ecae6" opacity="0.65" />
+      <!-- Midground rolling hills -->
+      <path d="M0,120 L0,88 L36,78 L78,86 L122,74 L168,84 L214,76 L264,86 L300,78 L320,82 L320,120 Z" fill="#6ab04c" />
+      <path d="M0,120 L0,96 L48,88 L98,96 L150,86 L202,94 L258,88 L320,94 L320,120 Z" fill="#4f9339" />
+      <!-- Pixel pine trees left -->
+      <rect x="22" y="76" width="4" height="14" fill="#5c3a21" />
+      <rect x="16" y="66" width="16" height="10" fill="#2d6a32" />
+      <rect x="18" y="58" width="12" height="8" fill="#3a833f" />
+      <rect x="21" y="52" width="6" height="6" fill="#4ca64f" />
+      <!-- Pixel tree right -->
+      <rect x="278" y="74" width="4" height="16" fill="#5c3a21" />
+      <rect x="270" y="60" width="20" height="14" fill="#2d6a32" />
+      <rect x="272" y="54" width="16" height="8" fill="#3a833f" />
+      <rect x="275" y="50" width="10" height="5" fill="#4ca64f" />
+    </svg>
+
+    <!-- 16-bit RPG Parchment Banner -->
+    <header id="banner" class="banner" aria-live="polite">
+      <div class="rpg-box banner-box">
+        <p class="banner-kicker">CONGRATULATIONS!</p>
+        <h1 class="banner-title">JUST MARRIED</h1>
+      </div>
+    </header>
+
+    <!-- 16-bit Mystery ? Block & Puppy with Wedding Ring -->
+    <div class="block-zone">
+      <div id="ring" class="ring" aria-hidden="true">
+        <img id="ring-img" src="sprites/dog-ring.png" class="sprite" alt="Puppy with wedding ring" />
+      </div>
+
+      <div id="q-block" class="q-block" aria-label="Mystery block">
+        <!-- Active 16-bit Gold ? Block -->
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg q-svg-active">
+          <rect x="0" y="0" width="16" height="16" fill="#2b1b17" />
+          <rect x="1" y="1" width="14" height="14" fill="#f7b731" />
+          <rect x="1" y="1" width="14" height="1" fill="#fff3a1" />
+          <rect x="1" y="1" width="1" height="14" fill="#fff3a1" />
+          <rect x="2" y="14" width="13" height="1" fill="#c27803" />
+          <rect x="14" y="2" width="1" height="13" fill="#c27803" />
+          <!-- Corner rivets -->
+          <rect x="2" y="2" width="1" height="1" fill="#8c4a00" />
+          <rect x="13" y="2" width="1" height="1" fill="#8c4a00" />
+          <rect x="2" y="13" width="1" height="1" fill="#8c4a00" />
+          <rect x="13" y="13" width="1" height="1" fill="#8c4a00" />
+          <!-- ? shadow -->
+          <rect x="6" y="4" width="5" height="2" fill="#8c4a00" />
+          <rect x="9" y="6" width="2" height="3" fill="#8c4a00" />
+          <rect x="7" y="8" width="2" height="2" fill="#8c4a00" />
+          <rect x="7" y="11" width="2" height="2" fill="#8c4a00" />
+          <!-- ? highlight -->
+          <rect x="5" y="3" width="5" height="2" fill="#fff8d6" />
+          <rect x="8" y="5" width="2" height="3" fill="#fff8d6" />
+          <rect x="6" y="7" width="2" height="2" fill="#fff8d6" />
+          <rect x="6" y="10" width="2" height="2" fill="#fff8d6" />
+        </svg>
+        <!-- Used 16-bit Wood/Bronze Block -->
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg q-svg-used">
+          <rect x="0" y="0" width="16" height="16" fill="#2b1b17" />
+          <rect x="1" y="1" width="14" height="14" fill="#9c6644" />
+          <rect x="1" y="1" width="14" height="1" fill="#c9936d" />
+          <rect x="1" y="1" width="1" height="14" fill="#c9936d" />
+          <rect x="2" y="14" width="13" height="1" fill="#6f4329" />
+          <rect x="14" y="2" width="1" height="13" fill="#6f4329" />
+          <rect x="2" y="2" width="1" height="1" fill="#4a2c18" />
+          <rect x="13" y="2" width="1" height="1" fill="#4a2c18" />
+          <rect x="2" y="13" width="1" height="1" fill="#4a2c18" />
+          <rect x="13" y="13" width="1" height="1" fill="#4a2c18" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 16-bit Characters (64x112 proportions) -->
+    <div id="groom" class="actor groom flipped" aria-label="Groom">
+      <img id="groom-img" class="sprite" alt="Groom" />
+    </div>
+
+    <div id="bride" class="actor bride" aria-label="Bride">
+      <img id="bride-img" class="sprite" alt="Bride" />
+    </div>
+
+    <!-- Floating 16-bit Pixel Hearts & Sparkles -->
+    <div id="particles" class="particles" aria-hidden="true"></div>
+
+    <!-- 16-bit Tiled Grassy Earth Cross-Section -->
+    <div class="ground" aria-hidden="true">
+      <div class="ground-grass"></div>
+      <div class="ground-dirt"></div>
+    </div>
+
+    <!-- Replay button (shown after finale) -->
+    <button id="replay-btn" class="rpg-btn replay-btn" type="button" hidden>
+      ↻ REPLAY
+    </button>
+
+    <!-- Start overlay (unlocks Web Audio API on mobile) -->
+    <div id="start-overlay" class="start-overlay">
+      <div class="rpg-box start-card">
+        <p class="start-sub">PRESS START</p>
+        <button id="play-btn" class="rpg-btn play-btn" type="button">
+          ▶ TAP TO PLAY
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+:root {
+  --wood-dark: #2b1b17;
+  --wood-mid: #4a2c18;
+  --wood-light: #7c4d2b;
+  --parchment-bg: #fff8e7;
+  --parchment-bevel: #f3e3c3;
+  --gold-light: #ffe066;
+  --gold-mid: #f7b731;
+  --gold-dark: #c27803;
+  --pixel-font: "Press Start 2P", "Courier New", Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1c1614;
+  font-family: var(--pixel-font);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #6ec6ff 0%,
+    #b8e4ff 56%,
+    #fef3c7 84%
+  );
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+/* 16-bit Multi-tone Pixel Clouds */
+.cloud {
+  position: absolute;
+  width: 48px;
+  height: 16px;
+  background: #ffffff;
+  box-shadow:
+    8px -8px 0 0 #ffffff,
+    24px -8px 0 0 #ffffff,
+    16px -14px 0 0 #ffffff,
+    -8px 4px 0 0 #f4f9ff,
+    40px 4px 0 0 #f4f9ff,
+    0 8px 0 0 #d8eeff,
+    16px 8px 0 0 #d8eeff,
+    32px 8px 0 0 #d8eeff;
+  opacity: 0.94;
+  animation: cloudDrift 30s linear infinite;
+  z-index: 1;
+}
+
+.cloud-1 {
+  top: 11%;
+  left: 12%;
+}
+
+.cloud-2 {
+  top: 23%;
+  left: 62%;
+  transform: scale(0.85);
+  animation-duration: 38s;
+  animation-delay: -14s;
+}
+
+.cloud-3 {
+  top: 7%;
+  left: 76%;
+  transform: scale(0.7);
+  animation-duration: 44s;
+  animation-delay: -26s;
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-24px);
+  }
+  50% {
+    transform: translateX(24px);
+  }
+  100% {
+    transform: translateX(-24px);
+  }
+}
+
+/* Layered 16-bit Distant Hills & Pixel Trees */
+.backdrop-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16%;
+  width: 100%;
+  height: 145px;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* 16-bit Tiled Grassy Earth Cross-Section */
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+.ground-grass {
+  height: 20px;
+  background-color: #4ca638;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      #7ed957 0 8px,
+      #5fc142 8px 16px,
+      #4ca638 16px 24px,
+      #3a8c2c 24px 32px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #2f7a24 0 6px,
+      transparent 6px 14px,
+      #2f7a24 14px 20px,
+      transparent 20px 32px
+    );
+  background-size: 32px 12px, 32px 8px;
+  background-position: 0 0, 0 12px;
+  background-repeat: repeat-x;
+  border-top: 3px solid #2b1b17;
+  border-bottom: 3px solid #2b1b17;
+  box-shadow: inset 0 3px 0 0 #a8eb75;
+}
+
+.ground-dirt {
+  flex: 1;
+  background-color: #8c552b;
+  background-image:
+    radial-gradient(#5e3518 20%, transparent 22%),
+    radial-gradient(#a86b3b 18%, transparent 20%),
+    linear-gradient(180deg, #74421f 0%, #8c552b 24%, #7a4722 100%);
+  background-size: 28px 24px, 36px 28px, 100% 100%;
+  background-position: 4px 6px, 18px 14px, 0 0;
+}
+
+/* 16-bit RPG Wooden/Parchment Dialogue Box */
+.rpg-box {
+  background: var(--parchment-bg);
+  border: 4px solid var(--wood-mid);
+  box-shadow:
+    inset 0 0 0 3px var(--parchment-bevel),
+    0 0 0 3px var(--wood-dark),
+    0 8px 0 0 rgba(43, 27, 23, 0.38);
+  color: var(--wood-dark);
+}
+
+/* Celebratory Banner */
+.banner {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  transform: translate(-50%, -20px) scale(0.88);
+  width: calc(100% - 32px);
+  max-width: 360px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.45s ease-out, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.banner-box {
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.banner-kicker {
+  color: #b5651d;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.banner-title {
+  color: #7c2d12;
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 #fde68a;
+}
+
+/* 16-bit Mystery ? Block & Ring */
+.block-zone {
+  position: absolute;
+  left: 50%;
+  bottom: calc(16% + 148px);
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  z-index: 5;
+}
+
+.q-block {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  z-index: 6;
+}
+
+.q-svg-used {
+  display: none;
+}
+
+.q-block.used .q-svg-active {
+  display: none;
+}
+
+.q-block.used .q-svg-used {
+  display: block;
+}
+
+.q-block.bonk {
+  animation: blockBonk 0.24s ease-out;
+}
+
+@keyframes blockBonk {
+  0% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* 16-bit Dog & Wedding Ring */
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 76px;
+  height: 95px;
+  transform: translate(-50%, 6px) scale(0.5);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ring.pop {
+  opacity: 1;
+  animation: ringPop 0.85s cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes ringPop {
+  0% {
+    opacity: 0;
+    z-index: 5;
+    transform: translate(-50%, 6px) scale(0.5);
+  }
+  35% {
+    opacity: 1;
+    z-index: 7;
+    transform: translate(-50%, -108px) scale(1.06);
+  }
+  70% {
+    opacity: 1;
+    z-index: 7;
+    transform: translate(-50%, -91px) scale(1);
+  }
+  85% {
+    opacity: 1;
+    z-index: 7;
+    transform: translate(-50%, -97px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    z-index: 7;
+    transform: translate(-50%, -93px) scale(1);
+  }
+}
+
+/* 16-bit Actors (64x112 proportions) */
+.actor {
+  position: absolute;
+  bottom: 16%;
+  width: 64px;
+  height: 112px;
+  z-index: 8;
+  will-change: left, bottom, transform;
+}
+
+.actor.dress-wide {
+  width: 92px;
+}
+
+.groom {
+  left: -76px;
+  transition: left 2.8s linear, bottom 0.22s cubic-bezier(0.25, 0.8, 0.4, 1);
+}
+
+.bride {
+  left: calc(100% + 12px);
+  transition: left 2.8s linear, bottom 0.22s cubic-bezier(0.25, 0.8, 0.4, 1);
+}
+
+.actor.step-transition {
+  transition: left 0.45s ease-out, bottom 0.22s cubic-bezier(0.25, 0.8, 0.4, 1);
+}
+
+.sprite,
+.pixel-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  object-fit: contain;
+}
+
+.actor.flipped .sprite {
+  transform: scaleX(-1);
+}
+
+/* Power-up strobe flash */
+.actor.flash {
+  animation: powerFlash 0.75s steps(2, end);
+}
+
+@keyframes powerFlash {
+  0% {
+    filter: brightness(1);
+    opacity: 1;
+  }
+  15% {
+    filter: brightness(2.2) saturate(0.2);
+    opacity: 0.45;
+  }
+  30% {
+    filter: brightness(1);
+    opacity: 1;
+  }
+  45% {
+    filter: brightness(2.2) hue-rotate(60deg);
+    opacity: 0.55;
+  }
+  60% {
+    filter: brightness(1);
+    opacity: 1;
+  }
+  75% {
+    filter: brightness(2.5) saturate(0.1);
+    opacity: 0.4;
+  }
+  100% {
+    filter: brightness(1);
+    opacity: 1;
+  }
+}
+
+/* Floating 16-bit Pixel Hearts & Sparkles */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: calc(16% + 96px);
+  width: 20px;
+  height: 20px;
+  animation: floatUp 2.2s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(var(--dx-mid, 0px), -28px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx-end, 0px), -170px) scale(0.95);
+  }
+}
+
+/* 16-bit RPG Buttons */
+.rpg-btn {
+  font-family: var(--pixel-font);
+  background: var(--gold-mid);
+  color: var(--wood-dark);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 3px 3px 0 0 var(--gold-light),
+    inset -3px -3px 0 0 var(--gold-dark),
+    0 4px 0 0 var(--wood-dark);
+  padding: 14px 20px;
+  font-size: 13px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.rpg-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 3px 3px 0 0 var(--gold-light),
+    inset -3px -3px 0 0 var(--gold-dark),
+    0 1px 0 0 var(--wood-dark);
+}
+
+/* Start Overlay */
+.start-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 27, 23, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  padding: 24px;
+  transition: opacity 0.25s ease;
+}
+
+.start-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.start-card {
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.start-sub {
+  color: var(--wood-mid);
+  font-size: 11px;
+  margin-bottom: 18px;
+  letter-spacing: 2px;
+  animation: blink 1.1s steps(2, end) infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Replay Button */
+.replay-btn {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 25;
+  font-size: 11px;
+  padding: 10px 16px;
+}
+
+.replay-btn:active {
+  transform: translateX(-50%) translateY(3px);
+}
