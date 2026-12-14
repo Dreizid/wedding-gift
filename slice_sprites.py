@@ -45,11 +45,30 @@ SHEET_MAPPINGS = {
         "names": ["bride-dress.png"],
         "canvas_w": 92,
     },
+    "guy_sprite_sheet": {
+        "names": [
+            "guy-pop1.png",
+            "guy-pop2.png",
+            "guy-pop3.png",
+            "guy-pop4.png",
+        ],
+        "canvas_w": 64,
+    },
+    "girl_sprite_sheet": {
+        "names": [
+            "girl-pop1.png",
+            "girl-pop2.png",
+            "girl-pop3.png",
+            "girl-pop4.png",
+        ],
+        "canvas_w": 64,
+    },
     "dog-ring": {
         "names": ["dog-ring.png"],
-        "canvas_w": 64,
-        "canvas_h": 80,
+        "canvas_w": 128,
+        "canvas_h": 160,
         "bg_mode": "black",
+        "resample": Image.Resampling.NEAREST,
     },
 }
 
@@ -207,8 +226,13 @@ def segment_blobs_left_to_right(rgba: np.ndarray, min_area: int = 200) -> list[t
     return [tuple(b) for b in merged]
 
 
-def normalize_crop(crop_img: Image.Image, canvas_w: int, canvas_h: int = CANVAS_H) -> Image.Image:
-    """Scale with NEAREST and anchor bottom-center on canvas_w x canvas_h canvas."""
+def normalize_crop(
+    crop_img: Image.Image,
+    canvas_w: int,
+    canvas_h: int = CANVAS_H,
+    resample: Image.Resampling = Image.Resampling.NEAREST,
+) -> Image.Image:
+    """Scale and anchor bottom-center on canvas_w x canvas_h canvas."""
     sw, sh = crop_img.size
     max_w = canvas_w - 2
     max_h = canvas_h - BOTTOM_PAD - 2
@@ -216,7 +240,7 @@ def normalize_crop(crop_img: Image.Image, canvas_w: int, canvas_h: int = CANVAS_
     scale = min(max_w / sw, max_h / sh)
     new_w = max(1, round(sw * scale))
     new_h = max(1, round(sh * scale))
-    resized = crop_img.resize((new_w, new_h), Image.Resampling.NEAREST)
+    resized = crop_img.resize((new_w, new_h), resample)
 
     canvas = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
     paste_x = (canvas_w - new_w) // 2
@@ -239,6 +263,7 @@ def process_sheet(sheet_path: Path, out_dir: Path, cfg: dict) -> None:
     names = cfg["names"]
     canvas_w = cfg["canvas_w"]
     canvas_h = cfg.get("canvas_h", CANVAS_H)
+    resample = cfg.get("resample", Image.Resampling.NEAREST)
 
     if len(boxes) != len(names):
         raise RuntimeError(
@@ -250,7 +275,7 @@ def process_sheet(sheet_path: Path, out_dir: Path, cfg: dict) -> None:
 
     for box, out_name in zip(boxes, names):
         cropped = clean_img.crop(box)
-        normalized = normalize_crop(cropped, canvas_w, canvas_h)
+        normalized = normalize_crop(cropped, canvas_w, canvas_h, resample)
         out_path = out_dir / out_name
         normalized.save(out_path, format="PNG")
         print(
